@@ -1,0 +1,86 @@
+:root {
+  --ink: #14213d;
+  --paper: #f3f6fa;
+  --white: #ffffff;
+  --accent: #fca311;
+  --muted: #5b6785;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.6;
+}
+h1, h2, h3, .logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.1; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 6vw; }
+.nav nav { display: flex; gap: 22px; align-items: center; }
+.nav a { text-decoration: none; font-weight: 500; }
+.logo { font-size: 1.4rem; font-weight: 800; }
+
+.btn {
+  display: inline-block; background: var(--ink); color: var(--white); border: 0; cursor: pointer;
+  padding: 14px 26px; border-radius: 999px; font: 500 1rem 'DM Sans', sans-serif; text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.btn:hover { background: #22345e; transform: translateY(-2px); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn.small { padding: 8px 18px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--white); }
+
+.hero { padding: 7vh 6vw 6vh; max-width: 1000px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); font-weight: 800; max-width: 14ch; }
+.hero p { font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin: 22px 0 30px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.stats { list-style: none; display: flex; gap: 40px; flex-wrap: wrap; padding: 0; margin: 48px 0 0; }
+.stats strong { display: block; font: 800 2rem 'Bricolage Grotesque', sans-serif; }
+.stats span { color: var(--muted); }
+
+.work { padding: 5vh 6vw; }
+.work h2, .cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 28px; }
+.chip {
+  border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+  padding: 8px 18px; border-radius: 999px; font: 500 .95rem 'DM Sans', sans-serif;
+}
+.chip.active { background: var(--ink); color: var(--white); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.card {
+  text-align: left; cursor: pointer; font: inherit; color: var(--white); background: var(--c);
+  border: 0; border-radius: var(--radius); padding: 24px; min-height: 190px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 14px 28px rgba(20, 33, 61, .22); }
+.card h3 { font-size: 1.6rem; }
+.card-top { font-size: .85rem; opacity: .85; }
+.client { margin: 0; opacity: .9; }
+.details { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .45); }
+.details p { margin: 0 0 8px; }
+.tech { opacity: .85; font-size: .9rem; }
+.more { margin-top: auto; padding-top: 14px; font-weight: 500; text-decoration: underline; }
+
+.cta { margin: 6vh 6vw; padding: 48px; border-radius: var(--radius); background: var(--ink); color: var(--white);
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.cta .btn { background: var(--accent); color: var(--ink); }
+
+.contact { max-width: 620px; padding: 5vh 6vw 8vh; }
+.contact h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.contact > p { color: var(--muted); margin: 14px 0 26px; }
+form { display: grid; gap: 18px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+input, select, textarea {
+  font: inherit; padding: 12px 14px; border: 2px solid #c9d2e3; border-radius: 10px; background: var(--white);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; }
+.error { color: #b3261e; margin: 0; }
+
+.footer { text-align: center; color: var(--muted); padding: 30px; font-size: .9rem; }
+
+@media (max-width: 600px) { .cta { padding: 30px 22px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
